@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>하이브리드 협업 구조 – 스프린트 적용판 (+ Recap 보강)</title>
+<style>
+  :root{
+    --bg:#0f1115;
+    --panel:#171a21;
+    --panel-2:#14171d;
+    --muted:#98a2b3;
+    --text:#e6eaf2;
+    --accent:#6ee7b7; /* 민트 */
+    --accent-2:#60a5fa; /* 블루 */
+    --warn:#f59e0b; /* 앰버 */
+    --danger:#f87171; /* 레드 */
+    --ok:#34d399;
+    --code:#1f2430;
+    --border: #232836;
+    --shadow: 0 6px 24px rgba(0,0,0,.3);
+    --radius:14px;
+    --radius-sm:10px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+  html,body{background:var(--bg); color:var(--text); margin:0; padding:0;}
+  body{font-family: ui-sans-serif, -apple-system, Segoe UI, Roboto, "Noto Sans KR", Helvetica, Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; line-height:1.65; letter-spacing:.1px;}
+  .wrap{max-width:1000px; margin:48px auto; padding:0 20px 120px;}
+  .hero{
+    background:linear-gradient(180deg, rgba(110,231,183,.12), transparent 55%),
+               linear-gradient(180deg, rgba(96,165,250,.10), transparent 70%),
+               var(--panel);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+    border-radius:var(--radius);
+    padding:28px 28px 20px;
+  }
+  h1{
+    margin:0 0 10px; font-size:28px; line-height:1.25; letter-spacing:.2px;
+  }
+  .subtitle{color:var(--muted); font-size:14.5px}
+  hr.sep{border:none; height:1px; background:linear-gradient(90deg, transparent, #2a3042, transparent); margin:28px 0;}
+  .grid{display:grid; gap:18px;}
+  .grid.two{grid-template-columns:1fr;}
+  @media(min-width:880px){ .grid.two{grid-template-columns:1fr 1fr;} }
+
+  .card{
+    background:var(--panel-2);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:18px 20px;
+    box-shadow:var(--shadow);
+  }
+  .card h2{margin:0 0 6px; font-size:20px}
+  .eyebrow{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.7px; text-transform:uppercase; color:#9fb6ff; margin-bottom:6px}
+  .callout{
+    background:rgba(110,231,183,.08);
+    border:1px dashed rgba(110,231,183,.45);
+    padding:10px 12px; border-radius:12px; color:#c7ffea;
+    font-size:13.5px; margin:10px 0 2px;
+  }
+  .pill{
+    display:inline-flex; align-items:center; gap:8px;
+    background:#0c1018; border:1px solid var(--border); color:#cbd5e1;
+    border-radius:999px; padding:6px 10px; font-size:12px; margin:4px 6px 0 0;
+  }
+  ul, ol{margin:10px 0 0 20px}
+  li{padding:3px 0}
+  strong{color:#eaf5ff}
+  em{color:#d1e8ff; font-style:normal; border-bottom:1px dotted #2a3447}
+  .kbd{font-family:var(--mono); background:var(--code); border:1px solid #30384b; padding:2px 6px; border-radius:8px; font-size:12px}
+
+  /* Timeline */
+  .timeline{position:relative; padding-left:18px}
+  .timeline::before{content:""; position:absolute; left:6px; top:4px; bottom:4px; width:2px; background:#26304a; border-radius:2px}
+  .step{position:relative; margin:12px 0 14px}
+  .step::before{
+    content:""; position:absolute; left:-14px; top:6px; width:12px; height:12px;
+    background:linear-gradient(135deg, var(--accent-2), var(--accent));
+    border-radius:50%; box-shadow:0 0 0 3px #11151f;
+  }
+  .badge{
+    display:inline-block; font-size:11px; color:#0c141c; background:linear-gradient(135deg, #7dd3fc, #6ee7b7);
+    border-radius:8px; padding:3px 8px; margin-left:8px;
+  }
+
+  /* Checklist */
+  .checklist{list-style:none; padding-left:0; margin-top:8px}
+  .checklist li{display:flex; gap:10px; align-items:flex-start; padding:8px 10px; background:#12151c; border:1px solid #222838; border-radius:10px; margin-top:8px}
+  .checklist .box{width:18px; height:18px; border-radius:6px; border:1.5px solid #334155; flex:0 0 18px; margin-top:2px}
+  .checklist .txt{flex:1}
+  .ok .box{border-color:#1eab86; background:linear-gradient(135deg,#16a34a,#34d399)}
+  .warn{border-color:#5b3b00}
+  .muted{color:var(--muted)}
+
+  .foot{color:#aab6c7; font-size:13px; margin-top:16px}
+  .small{font-size:13.5px}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <h1>하이브리드 협업 구조 – 스프린트 적용판 (+ Recap 보강)</h1>
+      <p class="subtitle">
+        <strong>목적:</strong> 속도(심리스 실행)와 책임성(문서 기반)을 동시에 확보.<br>
+        <strong>포인트:</strong> <em>Recap 단계에서 디자인이 ‘사업실 DB + AI’로 겜블 필수·금지 룰을 셀프 검증</em>.
+      </p>
+      <div>
+        <span class="pill">문서 기반</span>
+        <span class="pill">Recap 보강</span>
+        <span class="pill">심리스 실행</span>
+      </div>
+    </section>
+
+    <hr class="sep">
+
+    <section class="grid two">
+      <!-- 문서 기반 -->
+      <article class="card">
+        <div class="eyebrow">1) 문서 기반 구간 — 기록·책임성 확보</div>
+
+        <h2>1. 요구사항/문제 정의</h2>
+        <ul>
+          <li>기획이 작성, 디자인이 유저 관점에서 보완</li>
+          <li>노션/프로젝트 보드 저장</li>
+        </ul>
+
+        <h2>2. Recap (디자인 방향 설정 전, <strong>디자인 필수 작업</strong>)</h2>
+        <ul>
+          <li>디자인 관점으로 <strong>핵심 UX 의도/우선순위/제약</strong> 텍스트 정리</li>
+          <li><strong>사업실 DB + AI</strong> 활용, <strong>겜블 필수·금지 그라운드 룰</strong> 점검
+            <ul>
+              <li>[필수] 준수 항목 반영 여부 체크</li>
+              <li>[금지] 요소 포함 여부 확인</li>
+              <li>발견 시 <strong>디자인 차원의 수정 방향</strong> 제안</li>
+            </ul>
+          </li>
+          <li><em>결과: 이후 와이어프레임·시각화의 기준점</em></li>
+        </ul>
+
+        <div class="callout small">Recap 효과 — 방향 흔들림 방지 / 산업 기준(겜블 룰) 2중 검증 / AI·자동화 시 빠른 컨텍스트</div>
+
+        <h2>3. 디자인 방향 확정</h2>
+        <ul>
+          <li>와이어프레임/플로우 + 의도·근거 메모</li>
+        </ul>
+
+        <h2>4. 최종 산출물 검증</h2>
+        <ul>
+          <li>디자인 스펙 문서 + 구현 검증 체크리스트</li>
+        </ul>
+      </article>
+
+      <!-- 심리스 실행 -->
+      <article class="card">
+        <div class="eyebrow">2) 심리스 실행 구간 — 속도·유연성 확보</div>
+        <ul>
+          <li><strong>중간 시안 공유</strong>: 피그마 실시간 링크, 슬랙 알림</li>
+          <li><strong>즉시 피드백</strong>: 구두/툴 코멘트 (주요 결정은 최소 메모)</li>
+          <li><strong>수정 루프</strong>: 당일·익일 반영</li>
+        </ul>
+
+        <hr class="sep">
+
+        <div class="eyebrow">3) 스프린트 운영 흐름</div>
+        <div class="timeline">
+          <div class="step"><strong>킥오프</strong> – 기획 요구사항 + 초기 문제 정의 공유 (문서 기반) <span class="badge">Step 1</span></div>
+          <div class="step"><strong>Recap + 룰 점검</strong> – 디자인 텍스트 정리 + 사업실 DB·AI로 필수·금지 룰 셀프 검증 <span class="badge">Step 2</span></div>
+          <div class="step"><strong>디자인 방향 확정</strong> – 문서로 기준 고정 <span class="badge">Step 3</span></div>
+          <div class="step"><strong>실행 + 중간 검증 루프</strong> – 심리스 진행, 핵심 변경만 문서 업데이트 <span class="badge">Step 4</span></div>
+          <div class="step"><strong>최종 컨펌 &amp; 릴리스</strong> – 문서 기반 검증·승인 <span class="badge">Step 5</span></div>
+        </div>
+
+        <div class="foot">* 문서 기반 지점은 이력/책임성을, 심리스 지점은 속도/창의성을 보장합니다.</div>
+      </article>
+    </section>
+
+    <hr class="sep">
+
+    <section class="card">
+      <div class="eyebrow">부록</div>
+      <h2>Recap 체크리스트 (디자인용)</h2>
+      <ul class="checklist">
+        <li class="ok">
+          <div class="box" aria-hidden="true"></div>
+          <div class="txt">유저 관점에서 핵심 문제/목표가 명확한가</div>
+        </li>
+        <li class="ok">
+          <div class="box" aria-hidden="true"></div>
+          <div class="txt">화면/기능 우선순위가 정리됐는가</div>
+        </li>
+        <li class="ok">
+          <div class="box" aria-hidden="true"></div>
+          <div class="txt">제약조건(기술/규제/운영)이 반영됐는가</div>
+        </li>
+        <li>
+          <div class="box" aria-hidden="true"></div>
+          <div class="txt"><strong>사업실 DB + AI ‘필수 룰’ 준수 확인</strong></div>
+        </li>
+        <li>
+          <div class="box" aria-hidden="true"></div>
+          <div class="txt"><strong>‘금지 룰’ 위반 없음 확인</strong></div>
+        </li>
+        <li>
+          <div class="box" aria-hidden="true"></div>
+          <div class="txt">발견 이슈에 대한 <strong>수정 방향</strong> 제안/기록 완료</div>
+        </li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
